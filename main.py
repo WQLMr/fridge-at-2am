@@ -13,8 +13,8 @@ LINE = (
 
 
 def main() -> int:
-    if not 1 <= len(LINE) <= 139:
-        print("line is outside 1..139 characters", file=sys.stderr)
+    if not 1 <= len(LINE) <= 139 or "\n" in LINE or LINE != LINE.strip():
+        print("line must be one trimmed line of 1..139 characters", file=sys.stderr)
         return 1
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
